@@ -1,0 +1,115 @@
+/* ==========================================================
+   Rofi Theme — Midnight Forest
+   ~/.config/rofi/midnight-forest.rasi
+   ========================================================== */
+
+* {
+    bg:         #080e18dd;
+    bg-alt:     #0e1620dd;
+    fg:         #8a9ab8;
+    fg-dim:     #1e2838;
+    accent:     #6a8ab0;
+    moonlight:  #c0d0e8;
+    red:        #8a4050;
+    mist:       #a0b8d0;
+
+    background-color:   transparent;
+    text-color:         @fg;
+}
+
+window {
+    background-color:   @bg;
+    border:             1px;
+    border-color:       @fg-dim;
+    border-radius:      12px;
+    width:              860px;
+    padding:            20px;
+    location:           center;
+    anchor:             center;
+}
+
+mainbox {
+    background-color:   transparent;
+    spacing:            10px;
+    children:           [ inputbar, listview ];
+}
+
+inputbar {
+    background-color:   @bg-alt;
+    border-radius:      8px;
+    padding:            12px 16px;
+    spacing:            8px;
+    children:           [ prompt, entry ];
+}
+
+prompt {
+    background-color:   transparent;
+    text-color:         @accent;
+    font:               "JetBrainsMono Nerd Font 10";
+}
+
+entry {
+    background-color:   transparent;
+    text-color:         @fg;
+    placeholder:        "Search...";
+    placeholder-color:  @fg-dim;
+    font:               "JetBrainsMono Nerd Font 10";
+    cursor:             text;
+}
+
+listview {
+    background-color:   transparent;
+    lines:              6;
+    columns:            2;
+    spacing:            6px;
+    scrollbar:          false;
+    fixed-height:       false;
+    column-spacing:     20px;
+}
+
+element {
+    background-color:   transparent;
+    border-radius:      8px;
+    padding:            8px 12px;
+    spacing:            10px;
+    children:           [ element-icon, element-text ];
+    orientation:        horizontal;
+}
+
+element selected {
+    background-color:   @bg-alt;
+}
+
+element-icon {
+    background-color:   transparent;
+    size:               20px;
+}
+
+element-text {
+    background-color:   transparent;
+    text-color:         inherit;
+    font:               "JetBrainsMono Nerd Font 10";
+    vertical-align:     0.5;
+}
+
+element-text selected {
+    text-color:         @moonlight;
+}
+
+element normal urgent {
+    text-color:         @red;
+}
+
+element normal active {
+    text-color:         @mist;
+}
+
+element selected urgent {
+    background-color:   @red;
+    text-color:         @bg;
+}
+
+element selected active {
+    background-color:   @mist;
+    text-color:         @bg;
+}
